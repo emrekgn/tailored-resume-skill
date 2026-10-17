@@ -1,0 +1,19 @@
+{
+  "name": "tailored-resume",
+  "version": "0.1.0",
+  "description": "Tailor a resume to a job posting: honest, fact-checked Markdown plus an ATS-friendly PDF, with a requirement-coverage report.",
+  "license": "MIT",
+  "keywords": [
+    "resume",
+    "cv",
+    "job-application",
+    "ats",
+    "pdf"
+  ],
+  "author": {
+    "name": "emrekgn",
+    "url": "https://github.com/emrekgn"
+  },
+  "homepage": "https://github.com/emrekgn/tailored-resume-skill",
+  "repository": "https://github.com/emrekgn/tailored-resume-skill"
+}

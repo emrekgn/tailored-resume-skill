@@ -1,0 +1,31 @@
+# --- Personal data: never commit resumes, ledgers, or generated output ---
+*.pdf
+*.docx
+*-resume-*.md
+*-cover-letter-*.md
+base-resume.md
+facts.md
+linkedin*.md
+# keep the skill's own fictional example and template
+!skills/tailored-resume/assets/*.md
+
+# --- Skill evaluation workspaces (skill-creator) ---
+*-workspace/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Editors and OS ---
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# --- Local Claude Code settings ---
+.claude/settings.local.json

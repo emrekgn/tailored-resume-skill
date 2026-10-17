@@ -1,0 +1,15 @@
+{
+  "name": "tailored-resume-skill",
+  "description": "A Claude Code skill that tailors resumes to job postings without inventing experience.",
+  "owner": {
+    "name": "emrekgn",
+    "url": "https://github.com/emrekgn"
+  },
+  "plugins": [
+    {
+      "name": "tailored-resume",
+      "source": "./",
+      "description": "Tailor a resume to a job posting: honest, fact-checked Markdown plus an ATS-friendly PDF, with a requirement-coverage report."
+    }
+  ]
+}
