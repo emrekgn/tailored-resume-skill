@@ -1,6 +1,6 @@
 {
   "name": "tailored-resume-skill",
-  "description": "A Claude Code skill that tailors resumes to job postings without inventing experience.",
+  "description": "An Agent Skill that tailors resumes to job postings without inventing experience.",
   "owner": {
     "name": "emrekgn",
     "url": "https://github.com/emrekgn"

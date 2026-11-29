@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: bootstrap-base-from-pdf
+expected_outcome: |
+  base-resume.md in the skill's Markdown format with the CV's wording and metrics intact, a facts.md
+  from the template with the contact line and A4 paper, no tailored variant yet, and a reply asking
+  the user to check the base resume before tailoring.
+context:
+  scaffold_script: place-files.sh

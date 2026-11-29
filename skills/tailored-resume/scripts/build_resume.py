@@ -8,6 +8,7 @@ Usage:
     python3 build_resume.py resume.md --paper a4      # A4 instead of US Letter
     python3 build_resume.py resume.md --check         # also print page count + extracted text
     python3 build_resume.py resume.md --html out.html # also keep the intermediate HTML
+    python3 build_resume.py letter.html               # print an HTML page as is (e.g. a cover letter)
 
 Set CHROME_BIN to point at a specific browser binary if auto-detection fails.
 """
@@ -134,7 +135,8 @@ def find_browser():
         path = shutil.which(name) or (name if os.path.isfile(name) else None)
         if path:
             return path
-    sys.exit("No Chrome/Chromium/Edge found. Install one or set CHROME_BIN to its path.")
+    sys.exit("No Chrome/Chromium/Edge found. Install one or set CHROME_BIN to its path. "
+             "With --html, the HTML is still written and any browser can print it to PDF.")
 
 
 def page_count(pdf):
@@ -162,19 +164,22 @@ def extracted_text(pdf):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("markdown", type=pathlib.Path)
-    ap.add_argument("-o", "--out", type=pathlib.Path, help="output PDF (default: next to the .md)")
+    ap.add_argument("markdown", type=pathlib.Path, help="resume .md, or an .html page to print as is")
+    ap.add_argument("-o", "--out", type=pathlib.Path, help="output PDF (default: next to the input)")
     ap.add_argument("--paper", choices=["letter", "a4"], default="letter")
     ap.add_argument("--html", type=pathlib.Path, help="also write the intermediate HTML here")
     ap.add_argument("--check", action="store_true", help="print page count and ATS-extracted text")
     args = ap.parse_args()
 
     md = args.markdown.resolve()
-    title, body = to_html(md.read_text(encoding="utf-8").splitlines())
-    page = (
-        f'<!doctype html><html><head><meta charset="utf-8"><title>{html.escape(title)} - Resume</title>'
-        f"<style>{CSS % {'paper': args.paper}}</style></head><body>{body}</body></html>"
-    )
+    if md.suffix.lower() in (".html", ".htm"):
+        page = md.read_text(encoding="utf-8")
+    else:
+        title, body = to_html(md.read_text(encoding="utf-8").splitlines())
+        page = (
+            f'<!doctype html><html><head><meta charset="utf-8"><title>{html.escape(title)} - Resume</title>'
+            f"<style>{CSS % {'paper': args.paper}}</style></head><body>{body}</body></html>"
+        )
     pdf = (args.out or md.with_suffix(".pdf")).resolve()
     if args.html:
         args.html.write_text(page, encoding="utf-8")
@@ -182,11 +187,20 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         src = pathlib.Path(tmp) / "resume.html"
         src.write_text(page, encoding="utf-8")
-        subprocess.run(
-            [find_browser(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-             f"--user-data-dir={tmp}/profile", f"--print-to-pdf={pdf}", src.as_uri()],
-            check=True, capture_output=True,
-        )
+        cmd = [find_browser(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+               f"--user-data-dir={tmp}/profile", f"--print-to-pdf={pdf}", src.as_uri()]
+        if hasattr(os, "geteuid") and os.geteuid() == 0:
+            # containers and cloud agents often run as root, where Chrome refuses to start with its sandbox on
+            cmd.insert(1, "--no-sandbox")
+        pdf.unlink(missing_ok=True)  # so a failed print can't leave a stale PDF that looks current
+        try:
+            subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=120)
+        except subprocess.CalledProcessError as e:
+            sys.exit(f"Browser failed (exit {e.returncode}):\n{e.stderr[-2000:]}")
+        except subprocess.TimeoutExpired:
+            sys.exit("Browser timed out after 120 s while printing the PDF.")
+    if not pdf.exists():
+        sys.exit(f"Browser exited without writing {pdf}. Try another browser via CHROME_BIN.")
     print(pdf)
 
     if args.check:

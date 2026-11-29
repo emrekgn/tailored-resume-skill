@@ -3,11 +3,14 @@
 *.docx
 *-resume-*.md
 *-cover-letter-*.md
+*-resume-*.html
+*-cover-letter-*.html
 base-resume.md
 facts.md
 linkedin*.md
-# keep the skill's own fictional example and template
+# keep the skill's own fictional example, template, and test inputs
 !skills/tailored-resume/assets/*.md
+!skills/tailored-resume/evals/**
 
 # --- Skill evaluation workspaces (skill-creator) ---
 *-workspace/

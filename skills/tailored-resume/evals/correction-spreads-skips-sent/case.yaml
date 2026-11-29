@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: correction-spreads-skips-sent
+expected_outcome: |
+  facts.md gets a dated correction. base-resume.md and alex-example-resume-acme.md no longer say the
+  user led the migration or the team, without swapping in another inflated claim, and the acme PDF is
+  rebuilt. alex-example-resume-contoso-pay.md is untouched because facts.md lists it as already sent.
+  The reply lists the changed files.
+context:
+  scaffold_script: place-files.sh

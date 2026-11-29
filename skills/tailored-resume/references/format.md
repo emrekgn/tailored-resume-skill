@@ -50,4 +50,4 @@ Provider: Course A; Course B
 
 ## Example
 
-See `../assets/example-resume.md` for a complete, fictional resume in this format.
+See `assets/example-resume.md` (relative to the skill's root) for a complete, fictional resume in this format.

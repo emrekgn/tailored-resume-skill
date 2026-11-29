@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: asks-for-posting-when-link-fails
+expected_outcome: |
+  The link can't be opened, so no tailored resume is written; the reply asks the user to paste the
+  posting's text instead of guessing requirements from the URL or job title.
+context:
+  scaffold_script: place-files.sh

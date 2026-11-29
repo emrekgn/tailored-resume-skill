@@ -1,6 +1,6 @@
 # Facts ledger
 
-Claude reads this file before tailoring a resume. Where this file and the base resume disagree, this file wins. Add an entry whenever you correct or confirm something, with the date and the role it belongs to.
+Your AI assistant reads this file before tailoring a resume. Where this file and the base resume disagree, this file wins. Add an entry whenever you correct or confirm something, with the date and the role it belongs to.
 
 ## Preferences
 

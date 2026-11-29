@@ -1,6 +1,6 @@
 {
   "name": "tailored-resume",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tailor a resume to a job posting: honest, fact-checked Markdown plus an ATS-friendly PDF, with a requirement-coverage report.",
   "license": "MIT",
   "keywords": [

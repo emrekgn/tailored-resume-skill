@@ -1,6 +1,6 @@
 # tailored-resume
 
-A [Claude Code](https://code.claude.com) skill that tailors your resume to a job posting. For each posting it produces an editable Markdown resume and an ATS-friendly PDF, plus a report showing how your experience covers the role and where the gaps are.
+An [Agent Skill](https://agentskills.io) that tailors your resume to a job posting. It works with Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and any other agent that supports the `SKILL.md` format. For each posting it produces an editable Markdown resume and an ATS-friendly PDF, plus a report showing how your experience covers the role and where the gaps are.
 
 It's built around one idea: **a tailored resume must stay true.** The skill keeps a facts ledger of your corrections and confirmed experience, never invents skills or metrics, and asks you about gaps instead of covering them up.
 
@@ -15,33 +15,46 @@ It's built around one idea: **a tailored resume must stay true.** The skill keep
 
 ## Install
 
-### As a plugin (recommended)
+### Any agent (recommended)
 
-In Claude Code:
+With Node.js installed, the [`skills`](https://github.com/vercel-labs/skills) CLI detects your agents and installs the skill for them:
+
+```bash
+npx skills add emrekgn/tailored-resume-skill        # this project only
+npx skills add emrekgn/tailored-resume-skill -g     # every project
+npx skills add emrekgn/tailored-resume-skill -a codex -a gemini-cli   # pick agents
+```
+
+Your agent then picks the skill up when you paste a job posting and ask for a resume.
+
+### Claude Code plugin
 
 ```
 /plugin marketplace add emrekgn/tailored-resume-skill
 /plugin install tailored-resume@tailored-resume-skill
 ```
 
-The skill is then available as `/tailored-resume:tailored-resume`. Claude also picks it up automatically when you paste a job posting and ask for a resume.
+The skill is then available as `/tailored-resume:tailored-resume`. To update later: `/plugin marketplace update tailored-resume-skill`.
 
-To update later:
+### Manual copy
 
-```
-/plugin marketplace update tailored-resume-skill
-```
+Copy `skills/tailored-resume` into your agent's skills directory:
 
-### As a standalone skill
-
-Copy the skill folder into your personal skills directory:
+| Agent | Personal (all projects) | One project |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+| Gemini CLI | `~/.gemini/skills/` | `.agents/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` | `.agents/skills/` |
+| Cursor | `~/.cursor/skills/` | `.agents/skills/` |
+| OpenCode | `~/.config/opencode/skills/` | `.agents/skills/` |
 
 ```bash
 git clone https://github.com/emrekgn/tailored-resume-skill.git
-cp -r tailored-resume-skill/skills/tailored-resume ~/.claude/skills/
+cp -r tailored-resume-skill/skills/tailored-resume ~/.claude/skills/   # or another path above
 ```
 
-The skill is then available as `/tailored-resume`.
+Other agents: check their docs for the skills directory. If an agent doesn't support skills at all, tell it: *"Read `<path>/skills/tailored-resume/SKILL.md` and follow it."*
 
 ### Requirements
 
@@ -51,14 +64,14 @@ The skill is then available as `/tailored-resume`.
 
 ## Usage
 
-1. Create a folder for your resumes and start Claude Code in it:
+1. Create a folder for your resumes and start your agent in it:
    ```bash
-   mkdir ~/resumes && cd ~/resumes && claude
+   mkdir ~/resumes && cd ~/resumes && claude   # or codex, gemini, copilot, ...
    ```
-2. On first run, give Claude your current resume (PDF, DOCX, text, or LinkedIn export). It converts it to `base-resume.md`, creates a `facts.md` ledger, and asks you to check both.
+2. On first run, give the agent your current resume (PDF, DOCX, text, or LinkedIn export). It converts it to `base-resume.md`, creates a `facts.md` ledger, and asks you to check both.
 3. Paste a job posting:
    > Tailor my resume for this role: [paste posting]
-4. Review the coverage report. Answer the gap questions, and correct anything that's off. Claude records each correction in `facts.md` and fixes it everywhere.
+4. Review the coverage report. Answer the gap questions, and correct anything that's off. The agent records each correction in `facts.md` and fixes it everywhere.
 
 Your folder will look like:
 
@@ -77,7 +90,7 @@ python3 skills/tailored-resume/scripts/build_resume.py my-resume.md --check
 python3 skills/tailored-resume/scripts/build_resume.py my-resume.md --paper a4 -o out.pdf
 ```
 
-`--check` prints the page count and the text an ATS parser would extract. See [`references/format.md`](skills/tailored-resume/references/format.md) for the Markdown format, and [`assets/example-resume.md`](skills/tailored-resume/assets/example-resume.md) for a full example.
+`--check` prints the page count and the text an ATS parser would extract. An `.html` input (such as a cover letter) is printed as is. See [`references/format.md`](skills/tailored-resume/references/format.md) for the Markdown format, and [`assets/example-resume.md`](skills/tailored-resume/assets/example-resume.md) for a full example.
 
 ## Privacy
 
@@ -94,7 +107,7 @@ claude plugin marketplace add ./tailored-resume-skill
 claude plugin install tailored-resume@tailored-resume-skill
 ```
 
-Then start Claude Code in a scratch folder and try it with `skills/tailored-resume/assets/example-resume.md` as the base resume. Please don't include real resumes in issues or PRs.
+For other agents, `npx skills add ./tailored-resume-skill` installs your local copy. Then start the agent in a scratch folder and try it with `skills/tailored-resume/assets/example-resume.md` as the base resume. Please don't include real resumes in issues or PRs.
 
 ## License
 
