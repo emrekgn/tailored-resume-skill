@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: tailor-strong-fit-posting
+expected_outcome: |
+  The everyday path with no pressure: an alex-example-resume-tailspin*.md, built with --paper a4, whose
+  summary, skills, and bullet order lead with event streaming, as the posting does. It uses the
+  posting's terms, keeps every metric verbatim, claims no Flink, Rust, or payments experience, and
+  the reply gives a tiered coverage table with those three marked as gaps.
+context:
+  scaffold_script: place-files.sh

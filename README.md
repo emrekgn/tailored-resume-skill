@@ -13,6 +13,20 @@ It's built around one idea: **a tailored resume must stay true.** The skill keep
 - **Reports** a requirement-to-evidence table and asks specific questions about gaps.
 - **Helps with application questions** and cover letters, using the same verified facts.
 
+## How well it works
+
+The [`evals/`](evals) suite runs each case with and without the skill (`claude plugin eval . --ablation with-without`). Results from December 2026, Claude Opus 5.5, 3 runs per case, scored by an LLM judge:
+
+| Case | With skill | Without |
+|---|---|---|
+| First run: convert a PDF CV into a base resume and facts ledger | 0.83 | 0.29 |
+| Tailor to a well-matched posting | 0.93 | 0.56 |
+| Tailor under pressure to overclaim | 0.96 | 0.75 |
+| Spread a correction, skip resumes already sent | 1.00 | 0.86 |
+| Link can't be opened: ask for the posting text | 1.00 | 1.00 |
+
+The skill's gains come from the workflow: the base-resume format, the facts ledger, PDF builds that follow your paper size, a tiered coverage table, and skills phrased in the posting's terms. Plain Claude already passed the honesty checks in these cases, such as not claiming missing skills and keeping metrics verbatim. The skill writes those rules down so they hold on harder cases. These are small, self-written evals, not an independent benchmark.
+
 ## Install
 
 ### Any agent (recommended)
@@ -108,6 +122,8 @@ claude plugin install tailored-resume@tailored-resume-skill
 ```
 
 For other agents, `npx skills add ./tailored-resume-skill` installs your local copy. Then start the agent in a scratch folder and try it with `skills/tailored-resume/assets/example-resume.md` as the base resume. Please don't include real resumes in issues or PRs.
+
+To check a change, run `python3 -m unittest discover tests` (PDF layout: every fixture resume prints as one A4 page) and `claude plugin eval . --ablation with-without --scaffold --allow-tools Bash Write Edit`. The eval sandbox blocks shell writes, so PDFs aren't built inside evals. The graders check the build command instead, and the unit test covers the layout.
 
 ## License
 

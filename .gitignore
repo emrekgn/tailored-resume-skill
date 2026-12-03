@@ -10,7 +10,8 @@ facts.md
 linkedin*.md
 # keep the skill's own fictional example, template, and test inputs
 !skills/tailored-resume/assets/*.md
-!skills/tailored-resume/evals/**
+!evals/**
+evals/results/
 
 # --- Skill evaluation workspaces (skill-creator) ---
 *-workspace/
