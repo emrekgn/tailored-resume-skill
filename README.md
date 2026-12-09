@@ -1,4 +1,9 @@
-# tailored-resume
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/tailored-resume-horizontal-dark.svg">
+    <img src="assets/logo/tailored-resume-horizontal.svg" alt="tailored-resume" width="360">
+  </picture>
+</h1>
 
 An Agent Skill that tailors your resume to a job posting without inventing experience. It works with Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and any other agent supporting the `SKILL.md` format.
 

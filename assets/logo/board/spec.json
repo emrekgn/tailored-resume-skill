@@ -1,0 +1,33 @@
+{
+  "brand": "tailored-resume",
+  "tagline": "Tailored to the climb",
+  "brief": "An Agent Skill that tailors your resume to each job posting without inventing experience: a Markdown resume, an ATS-friendly PDF and a coverage & gap report. It is the resume engine inside Summit, where the job hunt is a climb.",
+  "adjectives": ["honest", "precise", "purposeful", "calm"],
+  "criteria": "Success: reads as a resume at a glance, carries the Summit ridge, holds at 16 px, works in one colour, and sits naturally inside the Whiterock design system (Mauve brand, Latte and Mocha neutrals, Geist).",
+  "mockups": ["readme", "terminal", "app-icon", "website", "favicon-tab", "sticker"],
+  "nav": ["Install", "How it works", "GitHub"],
+  "brand_color": "#8839ef",
+  "greyscale": false,
+  "final": true,
+  "designer": "Whiterock",
+  "concepts": [
+    {
+      "name": "Ridge Cut",
+      "symbol": "../tailored-resume-symbol.svg",
+      "lockup": "../tailored-resume-horizontal.svg",
+      "stacked": "../tailored-resume-stacked.svg",
+      "symbol_on_tile": "tailored-resume-symbol-mono-eff1f5.svg",
+      "stacked_on_tile": "tailored-resume-stacked-mono-eff1f5.svg",
+      "symbol_on_dark": "../tailored-resume-symbol-reversed.svg",
+      "lockup_on_dark": "../tailored-resume-horizontal-dark.svg",
+      "stacked_on_dark": "../tailored-resume-stacked-dark.svg",
+      "idea": "A resume page whose top edge is cut to the Summit ridge: the same document, tailored to the climb ahead.",
+      "rationale": [
+        "Page + text lines read as a resume instantly; the ridge says it is cut for one specific climb",
+        "Shares its exact ridge profile with the Summit mark, so the two read as one family",
+        "Built on 45° slopes, one 8-unit line radius and Whiterock Mauve; wordmark is outlined Geist Semibold at −0.02em"
+      ]
+    }
+  ],
+  "recommendation": "Ridge Cut in Whiterock Mauve: Latte Mauve #8839ef on light surfaces, Mocha Mauve #cba6f7 on dark, with a simplified small-size cut for favicons."
+}
