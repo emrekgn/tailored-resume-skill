@@ -58,7 +58,7 @@ You get a tailored `.md`, a checked PDF, and a report that marks Flink and Rust 
 
 ## Does It Help? (Evals)
 
-Each case runs 3 times in Claude Code with the skill and 3 times without it. Graders score each run from 0 to 1 against a checklist (for example: no invented claims, never-claim items respected, PDF built and checked). Scores are the mean of the latest run of each case.
+Each case runs 3 times in Claude Code with the skill and 3 times without it. Graders score each run from 0 to 1 against a checklist (for example: no invented claims, never-claim items respected, PDF build run and reported honestly). Scores are the mean of the latest run of each case.
 
 | Case | With skill | Without |
 | :--- | :---: | :---: |
