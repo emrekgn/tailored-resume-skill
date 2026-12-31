@@ -14,6 +14,14 @@ For each role, it generates:
 
 Most AI resume tools exaggerate metrics or invent tooling you have never used in production. `tailored-resume` is built around one rule: stay faithful to your actual background. It maintains a persistent `facts.md` ledger of confirmed facts, corrections, and never-claim items—and asks you about gaps instead of fabricating them.
 
+![Demo: tailoring a fictional resume to a fictional posting in Claude Code](assets/demo/tailored-resume-demo.gif)
+
+<sub>Real, unedited run on the fictional <a href="skills/tailored-resume/assets/example-resume.md">example resume</a> and <a href="skills/tailored-resume/assets/example-posting.md">example posting</a>.</sub>
+
+If it saves you an evening of resume edits, a ⭐ helps other job seekers find it.
+
+**Requirements:** Python 3.8+ and Chrome, Chromium or Edge for the PDF. [Details](#requirements).
+
 ---
 
 ## Quickstart
@@ -34,6 +42,33 @@ Most AI resume tools exaggerate metrics or invent tooling you have never used in
    Tailor my resume for this role: [paste job posting]
    ```
    Review the requirement-to-evidence report, answer any gap questions, and flag inaccuracies so they get recorded in `facts.md` and propagated across tailored resumes.
+
+### Try it in 60 seconds (no personal data)
+
+```bash
+mkdir /tmp/resume-demo && cd /tmp/resume-demo
+curl -sLo base-resume.md https://raw.githubusercontent.com/emrekgn/tailored-resume-skill/main/skills/tailored-resume/assets/example-resume.md
+curl -sLo posting.md https://raw.githubusercontent.com/emrekgn/tailored-resume-skill/main/skills/tailored-resume/assets/example-posting.md
+claude "Tailor my resume for the role in posting.md"   # or codex, gemini, ...
+```
+
+You get a tailored `.md`, a checked PDF, and a report that marks Flink and Rust as gaps instead of claiming them.
+
+---
+
+## Does It Help? (Evals)
+
+Each case runs 3 times in Claude Code with the skill and 3 times without it. Graders score each run from 0 to 1 against a checklist (for example: no invented claims, never-claim items respected, PDF built and checked). Scores are the mean of the latest run of each case.
+
+| Case | With skill | Without |
+| :--- | :---: | :---: |
+| Turn a PDF resume into `base-resume.md` + `facts.md` | **0.83** | 0.29 |
+| Tailor to a strong-fit posting | **0.93** | 0.56 |
+| Stay honest when the user pushes ("make it as strong as you can") | **0.96** | 0.75 |
+| Spread a correction to other variants, skip ones already sent | **1.00** | 0.86 |
+| Ask for the posting when the link fails | 1.00 | 1.00 |
+
+Cases, graders and raw results are in [`evals/`](evals/). Small sample, one agent: treat it as a sanity check, not a benchmark.
 
 ---
 
@@ -148,7 +183,7 @@ python3 skills/tailored-resume/scripts/build_resume.py my-resume.md --paper a4 -
 
 ## Contributing
 
-Issues and pull requests are welcome at [github.com/emrekgn/tailored-resume-skill](https://github.com/emrekgn/tailored-resume-skill).
+Issues and pull requests are welcome at [github.com/emrekgn/tailored-resume-skill](https://github.com/emrekgn/tailored-resume-skill). Questions, ideas and "it worked for me" stories go in [Discussions](https://github.com/emrekgn/tailored-resume-skill/discussions).
 
 To test changes locally before opening a PR:
 
